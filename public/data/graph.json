@@ -1,0 +1,2534 @@
+{
+  "nodes": [
+    {
+      "id": "classics/三命通会",
+      "title": "三命通会",
+      "type": "classic",
+      "category": "classics",
+      "color": "#C5603A",
+      "path": "/page/classics/三命通会"
+    },
+    {
+      "id": "classics/子平真诠",
+      "title": "子平真诠",
+      "type": "classic",
+      "category": "classics",
+      "color": "#C5603A",
+      "path": "/page/classics/子平真诠"
+    },
+    {
+      "id": "classics/渊海子平",
+      "title": "渊海子平",
+      "type": "classic",
+      "category": "classics",
+      "color": "#C5603A",
+      "path": "/page/classics/渊海子平"
+    },
+    {
+      "id": "classics/滴天髓",
+      "title": "滴天髓",
+      "type": "classic",
+      "category": "classics",
+      "color": "#C5603A",
+      "path": "/page/classics/滴天髓"
+    },
+    {
+      "id": "classics/穷通宝鉴",
+      "title": "穷通宝鉴",
+      "type": "classic",
+      "category": "classics",
+      "color": "#C5603A",
+      "path": "/page/classics/穷通宝鉴"
+    },
+    {
+      "id": "concepts/丁火",
+      "title": "丁火",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/丁火"
+    },
+    {
+      "id": "concepts/七杀",
+      "title": "七杀",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/七杀"
+    },
+    {
+      "id": "concepts/七杀格",
+      "title": "七杀格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/七杀格"
+    },
+    {
+      "id": "concepts/丙火",
+      "title": "丙火",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/丙火"
+    },
+    {
+      "id": "concepts/乙木",
+      "title": "乙木",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/乙木"
+    },
+    {
+      "id": "concepts/五行",
+      "title": "五行",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/五行"
+    },
+    {
+      "id": "concepts/伤官",
+      "title": "伤官",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/伤官"
+    },
+    {
+      "id": "concepts/伤官格",
+      "title": "伤官格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/伤官格"
+    },
+    {
+      "id": "concepts/偏印",
+      "title": "偏印",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/偏印"
+    },
+    {
+      "id": "concepts/偏印格",
+      "title": "偏印格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/偏印格"
+    },
+    {
+      "id": "concepts/偏财",
+      "title": "偏财",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/偏财"
+    },
+    {
+      "id": "concepts/偏财格",
+      "title": "偏财格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/偏财格"
+    },
+    {
+      "id": "concepts/六亲",
+      "title": "六亲",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/六亲"
+    },
+    {
+      "id": "concepts/六十甲子",
+      "title": "六十甲子",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/六十甲子"
+    },
+    {
+      "id": "concepts/刑冲破害",
+      "title": "刑冲破害",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/刑冲破害"
+    },
+    {
+      "id": "concepts/劫财",
+      "title": "劫财",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/劫财"
+    },
+    {
+      "id": "concepts/十二长生",
+      "title": "十二长生",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/十二长生"
+    },
+    {
+      "id": "concepts/十神",
+      "title": "十神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/十神"
+    },
+    {
+      "id": "concepts/喜神",
+      "title": "喜神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/喜神"
+    },
+    {
+      "id": "concepts/四凶神",
+      "title": "四凶神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/四凶神"
+    },
+    {
+      "id": "concepts/四吉神",
+      "title": "四吉神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/四吉神"
+    },
+    {
+      "id": "concepts/地支",
+      "title": "地支",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/地支"
+    },
+    {
+      "id": "concepts/地支三会",
+      "title": "地支三会",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/地支三会"
+    },
+    {
+      "id": "concepts/地支三合",
+      "title": "地支三合",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/地支三合"
+    },
+    {
+      "id": "concepts/地支六冲",
+      "title": "地支六冲",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/地支六冲"
+    },
+    {
+      "id": "concepts/地支六合",
+      "title": "地支六合",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/地支六合"
+    },
+    {
+      "id": "concepts/壬水",
+      "title": "壬水",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/壬水"
+    },
+    {
+      "id": "concepts/外格",
+      "title": "外格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/外格"
+    },
+    {
+      "id": "concepts/大运",
+      "title": "大运",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/大运"
+    },
+    {
+      "id": "concepts/天干",
+      "title": "天干",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/天干"
+    },
+    {
+      "id": "concepts/天干五合",
+      "title": "天干五合",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/天干五合"
+    },
+    {
+      "id": "concepts/女命",
+      "title": "女命",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/女命"
+    },
+    {
+      "id": "concepts/己土",
+      "title": "己土",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/己土"
+    },
+    {
+      "id": "concepts/干支配合",
+      "title": "干支配合",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/干支配合"
+    },
+    {
+      "id": "concepts/庚金",
+      "title": "庚金",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/庚金"
+    },
+    {
+      "id": "concepts/建禄格",
+      "title": "建禄格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/建禄格"
+    },
+    {
+      "id": "concepts/忌神",
+      "title": "忌神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/忌神"
+    },
+    {
+      "id": "concepts/戊土",
+      "title": "戊土",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/戊土"
+    },
+    {
+      "id": "concepts/日主",
+      "title": "日主",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/日主"
+    },
+    {
+      "id": "concepts/月令",
+      "title": "月令",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/月令"
+    },
+    {
+      "id": "concepts/杂气",
+      "title": "杂气",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/杂气"
+    },
+    {
+      "id": "concepts/杂气格",
+      "title": "杂气格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/杂气格"
+    },
+    {
+      "id": "concepts/格局",
+      "title": "格局",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/格局"
+    },
+    {
+      "id": "concepts/正印",
+      "title": "正印",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/正印"
+    },
+    {
+      "id": "concepts/正印格",
+      "title": "正印格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/正印格"
+    },
+    {
+      "id": "concepts/正官",
+      "title": "正官",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/正官"
+    },
+    {
+      "id": "concepts/正官格",
+      "title": "正官格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/正官格"
+    },
+    {
+      "id": "concepts/正财",
+      "title": "正财",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/正财"
+    },
+    {
+      "id": "concepts/正财格",
+      "title": "正财格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/正财格"
+    },
+    {
+      "id": "concepts/比肩",
+      "title": "比肩",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/比肩"
+    },
+    {
+      "id": "concepts/流年",
+      "title": "流年",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/流年"
+    },
+    {
+      "id": "concepts/用神",
+      "title": "用神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/用神"
+    },
+    {
+      "id": "concepts/甲木",
+      "title": "甲木",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/甲木"
+    },
+    {
+      "id": "concepts/病药",
+      "title": "病药",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/病药"
+    },
+    {
+      "id": "concepts/癸水",
+      "title": "癸水",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/癸水"
+    },
+    {
+      "id": "concepts/相神",
+      "title": "相神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/相神"
+    },
+    {
+      "id": "concepts/神煞",
+      "title": "神煞",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/神煞"
+    },
+    {
+      "id": "concepts/空亡",
+      "title": "空亡",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/空亡"
+    },
+    {
+      "id": "concepts/纳音",
+      "title": "纳音",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/纳音"
+    },
+    {
+      "id": "concepts/藏干",
+      "title": "藏干",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/藏干"
+    },
+    {
+      "id": "concepts/调候",
+      "title": "调候",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/调候"
+    },
+    {
+      "id": "concepts/辛金",
+      "title": "辛金",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/辛金"
+    },
+    {
+      "id": "concepts/通关",
+      "title": "通关",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/通关"
+    },
+    {
+      "id": "concepts/阳刃格",
+      "title": "阳刃格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/阳刃格"
+    },
+    {
+      "id": "concepts/阴阳",
+      "title": "阴阳",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/阴阳"
+    },
+    {
+      "id": "concepts/食神",
+      "title": "食神",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/食神"
+    },
+    {
+      "id": "concepts/食神格",
+      "title": "食神格",
+      "type": "concept",
+      "category": "concepts",
+      "color": "#8B5CF6",
+      "path": "/page/concepts/食神格"
+    }
+  ],
+  "edges": [
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/六十甲子"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/纳音"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/藏干"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/十二长生"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/空亡"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/神煞"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/天干五合"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/地支六合"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/地支六冲"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/地支三合"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/地支三会"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/刑冲破害"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/七杀格"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/食神格"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "classics/三命通会",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/相神"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/喜神"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/四吉神"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/四凶神"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/杂气"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/外格"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "classics/子平真诠",
+      "target": "concepts/阴阳"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/女命"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/偏印"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/偏财"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/伤官"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/比肩"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/劫财"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/七杀格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/偏印格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/偏财格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/食神格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/伤官格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/建禄格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/阳刃格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/杂气格"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "classics/渊海子平",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/阴阳"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/干支配合"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "classics/滴天髓",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/通关"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/病药"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/乙木"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/丁火"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/戊土"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/己土"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/庚金"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/辛金"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/壬水"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "classics/穷通宝鉴",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/丁火",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/丁火",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/丁火",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/丁火",
+      "target": "concepts/庚金"
+    },
+    {
+      "source": "concepts/丁火",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/丁火",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/七杀格"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/女命"
+    },
+    {
+      "source": "concepts/七杀",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/七杀格",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/七杀格",
+      "target": "concepts/食神格"
+    },
+    {
+      "source": "concepts/七杀格",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "concepts/七杀格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/七杀格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/七杀格",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/丙火",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/丙火",
+      "target": "concepts/壬水"
+    },
+    {
+      "source": "concepts/丙火",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/丙火",
+      "target": "concepts/庚金"
+    },
+    {
+      "source": "concepts/丙火",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/丙火",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/乙木",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/乙木",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/乙木",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/乙木",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/乙木",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/乙木",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/阴阳"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/病药"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/五行",
+      "target": "concepts/干支配合"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/伤官格"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/伤官",
+      "target": "concepts/女命"
+    },
+    {
+      "source": "concepts/伤官格",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/伤官格",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/伤官格",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/伤官格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/伤官格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/伤官格",
+      "target": "concepts/食神格"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/偏印格"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/偏印",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/偏印格",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/偏印格",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "concepts/偏印格",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "concepts/偏印格",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/偏印格",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/偏印格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/偏财格"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/比肩"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/劫财"
+    },
+    {
+      "source": "concepts/偏财",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/偏财格",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "concepts/偏财格",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/偏财格",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/偏财格",
+      "target": "concepts/比肩"
+    },
+    {
+      "source": "concepts/偏财格",
+      "target": "concepts/劫财"
+    },
+    {
+      "source": "concepts/偏财格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/相神"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/六亲",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/六十甲子",
+      "target": "concepts/空亡"
+    },
+    {
+      "source": "concepts/六十甲子",
+      "target": "concepts/纳音"
+    },
+    {
+      "source": "concepts/六十甲子",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/六十甲子",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/六十甲子",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/六十甲子",
+      "target": "concepts/十二长生"
+    },
+    {
+      "source": "concepts/刑冲破害",
+      "target": "concepts/地支六冲"
+    },
+    {
+      "source": "concepts/刑冲破害",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/刑冲破害",
+      "target": "concepts/地支六合"
+    },
+    {
+      "source": "concepts/刑冲破害",
+      "target": "concepts/地支三合"
+    },
+    {
+      "source": "concepts/刑冲破害",
+      "target": "concepts/神煞"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/比肩"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/伤官"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/七杀格"
+    },
+    {
+      "source": "concepts/劫财",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/十二长生",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/十二长生",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/十二长生",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/十二长生",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "concepts/十二长生",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/比肩"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/十神",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/相神"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "classics/穷通宝鉴"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "concepts/喜神",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/伤官"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/偏印"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/四吉神"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/七杀格"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/伤官格"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/偏印格"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/阳刃格"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/四凶神",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/食神格"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/四吉神",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/阴阳"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/藏干"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/干支配合"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/地支六合"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/地支六冲"
+    },
+    {
+      "source": "concepts/地支",
+      "target": "concepts/地支三合"
+    },
+    {
+      "source": "concepts/地支三会",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/地支三会",
+      "target": "concepts/地支三合"
+    },
+    {
+      "source": "concepts/地支三会",
+      "target": "concepts/地支六合"
+    },
+    {
+      "source": "concepts/地支三会",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/地支三会",
+      "target": "concepts/地支六冲"
+    },
+    {
+      "source": "concepts/地支三合",
+      "target": "concepts/地支六合"
+    },
+    {
+      "source": "concepts/地支三合",
+      "target": "concepts/地支六冲"
+    },
+    {
+      "source": "concepts/地支三合",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/地支六冲",
+      "target": "concepts/地支六合"
+    },
+    {
+      "source": "concepts/地支六冲",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "concepts/地支六合",
+      "target": "concepts/天干五合"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "concepts/戊土"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "concepts/庚金"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/壬水",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/外格",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/外格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/外格",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/外格",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/外格",
+      "target": "concepts/杂气"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/通关"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "concepts/大运",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/乙木"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/庚金"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/辛金"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/阴阳"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/干支配合"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/丁火"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/戊土"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/己土"
+    },
+    {
+      "source": "concepts/天干",
+      "target": "concepts/壬水"
+    },
+    {
+      "source": "concepts/天干五合",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/天干五合",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/天干五合",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/女命",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/女命",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/女命",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/女命",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/女命",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/女命",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "concepts/戊土"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/己土",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/干支配合",
+      "target": "concepts/阴阳"
+    },
+    {
+      "source": "concepts/干支配合",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/干支配合",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/庚金",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/庚金",
+      "target": "concepts/辛金"
+    },
+    {
+      "source": "concepts/庚金",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/庚金",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/庚金",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/建禄格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/建禄格",
+      "target": "concepts/阳刃格"
+    },
+    {
+      "source": "concepts/建禄格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/建禄格",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/建禄格",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/建禄格",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/乙木"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/戊土"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/丁火"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/正印"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/相神"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/病药"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/忌神",
+      "target": "concepts/四凶神"
+    },
+    {
+      "source": "concepts/戊土",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/戊土",
+      "target": "concepts/甲木"
+    },
+    {
+      "source": "concepts/戊土",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/戊土",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/戊土",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/戊土",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/日主",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/日主",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/日主",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/日主",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/日主",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "concepts/日主",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "classics/穷通宝鉴"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/藏干"
+    },
+    {
+      "source": "concepts/月令",
+      "target": "concepts/杂气"
+    },
+    {
+      "source": "concepts/杂气",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/杂气",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/杂气",
+      "target": "concepts/藏干"
+    },
+    {
+      "source": "concepts/杂气",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/劫财"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/偏财格"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/杂气格",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/格局",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/格局",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/格局",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/格局",
+      "target": "concepts/相神"
+    },
+    {
+      "source": "concepts/格局",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/正印",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/正印",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/正印",
+      "target": "concepts/正财"
+    },
+    {
+      "source": "concepts/正印",
+      "target": "concepts/正印格"
+    },
+    {
+      "source": "concepts/正印",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/正印格",
+      "target": "concepts/偏印"
+    },
+    {
+      "source": "concepts/正印格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/正印格",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/正印格",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/正印格",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/正官",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/正官",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/正官",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/正官格",
+      "target": "concepts/伤官"
+    },
+    {
+      "source": "concepts/正官格",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "concepts/正官格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/正官格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/正官格",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/正官格",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/正财",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/正财",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/正财",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "concepts/正财",
+      "target": "concepts/食神"
+    },
+    {
+      "source": "concepts/正财",
+      "target": "concepts/比肩"
+    },
+    {
+      "source": "concepts/正财格",
+      "target": "concepts/偏财"
+    },
+    {
+      "source": "concepts/正财格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/正财格",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/正财格",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/正财格",
+      "target": "concepts/十神"
+    },
+    {
+      "source": "concepts/比肩",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/比肩",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/流年",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/流年",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/流年",
+      "target": "concepts/通关"
+    },
+    {
+      "source": "concepts/流年",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/流年",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/流年",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "concepts/用神",
+      "target": "concepts/正官"
+    },
+    {
+      "source": "concepts/甲木",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/甲木",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/甲木",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/甲木",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/格局"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/癸水"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/戊土"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/壬水"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/病药",
+      "target": "concepts/通关"
+    },
+    {
+      "source": "concepts/癸水",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/癸水",
+      "target": "concepts/辛金"
+    },
+    {
+      "source": "concepts/癸水",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/癸水",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/癸水",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/相神",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/相神",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/相神",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/神煞",
+      "target": "concepts/空亡"
+    },
+    {
+      "source": "concepts/神煞",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/神煞",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/神煞",
+      "target": "concepts/六十甲子"
+    },
+    {
+      "source": "concepts/神煞",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "concepts/神煞",
+      "target": "concepts/流年"
+    },
+    {
+      "source": "concepts/空亡",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/空亡",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/空亡",
+      "target": "concepts/大运"
+    },
+    {
+      "source": "concepts/纳音",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/纳音",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/纳音",
+      "target": "concepts/地支"
+    },
+    {
+      "source": "concepts/藏干",
+      "target": "concepts/正官格"
+    },
+    {
+      "source": "concepts/藏干",
+      "target": "concepts/天干"
+    },
+    {
+      "source": "concepts/藏干",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/调候",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/调候",
+      "target": "concepts/通关"
+    },
+    {
+      "source": "concepts/调候",
+      "target": "classics/子平真诠"
+    },
+    {
+      "source": "concepts/辛金",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/辛金",
+      "target": "concepts/壬水"
+    },
+    {
+      "source": "concepts/辛金",
+      "target": "concepts/丁火"
+    },
+    {
+      "source": "concepts/辛金",
+      "target": "concepts/丙火"
+    },
+    {
+      "source": "concepts/辛金",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/辛金",
+      "target": "concepts/五行"
+    },
+    {
+      "source": "concepts/通关",
+      "target": "classics/滴天髓"
+    },
+    {
+      "source": "concepts/通关",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/通关",
+      "target": "concepts/忌神"
+    },
+    {
+      "source": "concepts/阳刃格",
+      "target": "concepts/七杀"
+    },
+    {
+      "source": "concepts/阳刃格",
+      "target": "concepts/偏财"
+    },
+    {
+      "source": "concepts/阳刃格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/阳刃格",
+      "target": "concepts/七杀格"
+    },
+    {
+      "source": "concepts/阳刃格",
+      "target": "concepts/月令"
+    },
+    {
+      "source": "concepts/阳刃格",
+      "target": "concepts/劫财"
+    },
+    {
+      "source": "concepts/阴阳",
+      "target": "concepts/调候"
+    },
+    {
+      "source": "concepts/食神",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/食神",
+      "target": "concepts/六亲"
+    },
+    {
+      "source": "concepts/食神",
+      "target": "concepts/食神格"
+    },
+    {
+      "source": "concepts/食神格",
+      "target": "concepts/伤官"
+    },
+    {
+      "source": "concepts/食神格",
+      "target": "concepts/日主"
+    },
+    {
+      "source": "concepts/食神格",
+      "target": "concepts/用神"
+    },
+    {
+      "source": "concepts/食神格",
+      "target": "concepts/正财格"
+    },
+    {
+      "source": "concepts/食神格",
+      "target": "concepts/十神"
+    }
+  ]
+}
