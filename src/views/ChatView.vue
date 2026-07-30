@@ -21,51 +21,49 @@
     </div>
 
     <!-- 支付弹窗 -->
-    <Teleport to="body">
-      <div v-if="showPayModal" class="pay-overlay" @click.self="closePayModal">
-        <div class="pay-modal">
-          <button class="pay-close" @click="closePayModal">✕</button>
+    <div v-if="showPayModal" class="pay-overlay" @click.self="closePayModal">
+      <div class="pay-modal">
+        <button class="pay-close" @click="closePayModal">✕</button>
 
-          <!-- 阶段1：显示收款码 -->
-          <template v-if="payStep === 'qr'">
-            <h2>🔑 扫码使用 AI 命理师</h2>
-            <div class="qr-wrapper">
-              <img src="/assets/wechat-pay-qr.png" alt="微信收款码" class="qr-image" />
-            </div>
-            <p class="pay-hint">支付后回答您 <strong>8</strong> 个问题</p>
-            <button class="pay-paid-btn" @click="startPayRequest" :disabled="payLoading">
-              {{ payLoading ? '提交中...' : '✅ 我已付款' }}
-            </button>
-          </template>
+        <!-- 阶段1：显示收款码 -->
+        <template v-if="payStep === 'qr'">
+          <h2>🔑 扫码使用 AI 命理师</h2>
+          <div class="qr-wrapper">
+            <img src="/assets/wechat-pay-qr.png" alt="微信收款码" class="qr-image" />
+          </div>
+          <p class="pay-hint">支付后回答您 <strong>8</strong> 个问题</p>
+          <button class="pay-paid-btn" @click="startPayRequest" :disabled="payLoading">
+            {{ payLoading ? '提交中...' : '✅ 我已付款' }}
+          </button>
+        </template>
 
-          <!-- 阶段2：等待确认 -->
-          <template v-if="payStep === 'waiting'">
-            <div class="waiting-icon">
-              <div class="spinner"></div>
-            </div>
-            <h2>等待确认中...</h2>
-            <p class="pay-hint">请耐心等待，确认后会显示激活码</p>
-          </template>
+        <!-- 阶段2：等待确认 -->
+        <template v-if="payStep === 'waiting'">
+          <div class="waiting-icon">
+            <div class="spinner"></div>
+          </div>
+          <h2>等待确认中...</h2>
+          <p class="pay-hint">请耐心等待，确认后会显示激活码</p>
+        </template>
 
-          <!-- 阶段3：已确认 -->
-          <template v-if="payStep === 'confirmed'">
-            <div class="success-icon">✅</div>
-            <h2>激活成功</h2>
-            <div class="code-display">{{ paidCode }}</div>
-            <p class="pay-hint">剩余提问次数：<strong>{{ paidRemaining }}</strong></p>
-            <button class="pay-start-btn" @click="usePaidCode">开始使用 AI 命理师 →</button>
-          </template>
+        <!-- 阶段3：已确认 -->
+        <template v-if="payStep === 'confirmed'">
+          <div class="success-icon">✅</div>
+          <h2>激活成功</h2>
+          <div class="code-display">{{ paidCode }}</div>
+          <p class="pay-hint">剩余提问次数：<strong>{{ paidRemaining }}</strong></p>
+          <button class="pay-start-btn" @click="usePaidCode">开始使用 AI 命理师 →</button>
+        </template>
 
-          <!-- 阶段4：过期 -->
-          <template v-if="payStep === 'expired'">
-            <div class="error-icon">⏰</div>
-            <h2>请求已过期</h2>
-            <p class="pay-hint">请重新扫码</p>
-            <button class="scan-btn" @click="payStep = 'qr'">重新开始</button>
-          </template>
-        </div>
+        <!-- 阶段4：过期 -->
+        <template v-if="payStep === 'expired'">
+          <div class="error-icon">⏰</div>
+          <h2>请求已过期</h2>
+          <p class="pay-hint">请重新扫码</p>
+          <button class="scan-btn" @click="payStep = 'qr'">重新开始</button>
+        </template>
       </div>
-    </Teleport>
+    </div>
 
     <!-- 对话界面 -->
     <template v-else>
