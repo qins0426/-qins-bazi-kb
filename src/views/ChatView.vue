@@ -15,8 +15,57 @@
         <button @click="verifyPassword" :disabled="passwordLoading">
           {{ passwordLoading ? '验证中...' : '确认进入' }}
         </button>
+        <div class="pw-divider"><span>或者</span></div>
+        <button class="scan-btn" @click="showPayModal = true">🔑 扫码使用</button>
       </div>
     </div>
+
+    <!-- 支付弹窗 -->
+    <Teleport to="body">
+      <div v-if="showPayModal" class="pay-overlay" @click.self="closePayModal">
+        <div class="pay-modal">
+          <button class="pay-close" @click="closePayModal">✕</button>
+
+          <!-- 阶段1：显示收款码 -->
+          <template v-if="payStep === 'qr'">
+            <h2>🔑 扫码使用 AI 命理师</h2>
+            <div class="qr-wrapper">
+              <img src="/assets/wechat-pay-qr.png" alt="微信收款码" class="qr-image" />
+            </div>
+            <p class="pay-hint">支付后回答您 <strong>8</strong> 个问题</p>
+            <button class="pay-paid-btn" @click="startPayRequest" :disabled="payLoading">
+              {{ payLoading ? '提交中...' : '✅ 我已付款' }}
+            </button>
+          </template>
+
+          <!-- 阶段2：等待确认 -->
+          <template v-if="payStep === 'waiting'">
+            <div class="waiting-icon">
+              <div class="spinner"></div>
+            </div>
+            <h2>等待确认中...</h2>
+            <p class="pay-hint">请耐心等待，确认后会显示激活码</p>
+          </template>
+
+          <!-- 阶段3：已确认 -->
+          <template v-if="payStep === 'confirmed'">
+            <div class="success-icon">✅</div>
+            <h2>激活成功</h2>
+            <div class="code-display">{{ paidCode }}</div>
+            <p class="pay-hint">剩余提问次数：<strong>{{ paidRemaining }}</strong></p>
+            <button class="pay-start-btn" @click="usePaidCode">开始使用 AI 命理师 →</button>
+          </template>
+
+          <!-- 阶段4：过期 -->
+          <template v-if="payStep === 'expired'">
+            <div class="error-icon">⏰</div>
+            <h2>请求已过期</h2>
+            <p class="pay-hint">请重新扫码</p>
+            <button class="scan-btn" @click="payStep = 'qr'">重新开始</button>
+          </template>
+        </div>
+      </div>
+    </Teleport>
 
     <!-- 对话界面 -->
     <template v-else>
@@ -101,7 +150,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import MarkdownIt from 'markdown-it'
 import BaziCalculator from './BaziCalculator.vue'
 const md = new MarkdownIt({ breaks: true, linkify: true })
@@ -114,6 +163,15 @@ const authenticated = ref(false)
 const password = ref('')
 const passwordError = ref('')
 const passwordLoading = ref(false)
+
+// ---- 支付弹窗 ----
+const showPayModal = ref(false)
+const payStep = ref('qr') // 'qr' | 'waiting' | 'confirmed' | 'expired'
+const payRequestId = ref('')
+const paidCode = ref('')
+const paidRemaining = ref(0)
+const payLoading = ref(false)
+let payPollTimer = null
 
 // ---- 对话 ----
 const messages = ref([])
@@ -260,6 +318,56 @@ async function verifyPassword() {
   }
 }
 
+// ---- 支付流程 ----
+async function startPayRequest() {
+  payLoading.value = true
+  try {
+    const res = await fetch('/api/pay-request', { method: 'POST' })
+    const data = await res.json()
+    if (!data.request_id) throw new Error('No request_id')
+    payRequestId.value = data.request_id
+    payStep.value = 'waiting'
+    startPolling()
+  } catch (e) {
+    console.error('pay-request error:', e)
+    alert('网络错误，请重试')
+  } finally {
+    payLoading.value = false
+  }
+}
+
+function startPolling() {
+  clearInterval(payPollTimer)
+  payPollTimer = setInterval(async () => {
+    try {
+      const res = await fetch(`/api/code-status?request_id=${payRequestId.value}`)
+      const data = await res.json()
+      if (data.status === 'confirmed') {
+        clearInterval(payPollTimer)
+        paidCode.value = data.code
+        paidRemaining.value = data.remaining
+        payStep.value = 'confirmed'
+      } else if (data.status === 'expired') {
+        clearInterval(payPollTimer)
+        payStep.value = 'expired'
+      }
+    } catch { /* 静默重试 */ }
+  }, 2000)
+}
+
+function usePaidCode() {
+  localStorage.setItem('bazi_auth_code', paidCode.value)
+  localStorage.removeItem('bazi_auth_password')
+  authenticated.value = true
+  showPayModal.value = false
+}
+
+function closePayModal() {
+  if (payPollTimer) clearInterval(payPollTimer)
+  showPayModal.value = false
+  payStep.value = 'qr'
+}
+
 // ---- 发送消息 ----
 async function sendMessage() {
   const text = inputMessage.value.trim()
@@ -275,14 +383,30 @@ async function sendMessage() {
   scrollToBottom()
 
   const savedPassword = localStorage.getItem('bazi_auth_password') || ''
+  const savedCode = localStorage.getItem('bazi_auth_code') || ''
+
+  // 构建请求体：优先用激活码，否则用密码
+  let reqBody
+  if (savedCode) {
+    reqBody = { message: text, code: savedCode }
+  } else {
+    reqBody = { message: text, password: savedPassword }
+  }
 
   try {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text, password: savedPassword })
+      body: JSON.stringify(reqBody)
     })
 
+    if (response.status === 402) {
+      messages.value[messages.value.length - 1].content = '⏰ 您的提问次数已用完，请重新扫码购买。'
+      localStorage.removeItem('bazi_auth_code')
+      authenticated.value = false
+      loading.value = false
+      return
+    }
     if (!response.ok) {
       messages.value[messages.value.length - 1].content = '请求失败，请稍后重试'
       loading.value = false
@@ -356,12 +480,40 @@ function renderMarkdown(content) {
 // ---- 初始化 ----
 onMounted(() => {
   loadHistory()
+  // 优先检查激活码
+  const savedCode = localStorage.getItem('bazi_auth_code')
+  if (savedCode) {
+    checkCodeStatus(savedCode)
+    return
+  }
+  // 其次检查密码
   const saved = localStorage.getItem('bazi_auth_password')
   if (saved) {
     password.value = saved
     verifyPassword()
   }
 })
+
+onBeforeUnmount(() => {
+  if (payPollTimer) clearInterval(payPollTimer)
+})
+
+async function checkCodeStatus(code) {
+  try {
+    const res = await fetch(`/api/code-status?code=${code}`)
+    const data = await res.json()
+    if (data.valid) {
+      paidCode.value = code
+      paidRemaining.value = data.remaining
+      authenticated.value = true
+    } else {
+      localStorage.removeItem('bazi_auth_code')
+    }
+  } catch {
+    // 离线不阻塞，信任本地存储
+    authenticated.value = true
+  }
+}
 </script>
 
 <style scoped>
@@ -538,5 +690,172 @@ onMounted(() => {
 .mode-tab.active {
   background: var(--accent);
   color: #fff;
+}
+
+/* ---- 支付弹窗 ---- */
+.password-card .pw-divider {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+.pw-divider::before,
+.pw-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #334155;
+}
+.pw-divider span {
+  padding: 0 12px;
+}
+
+.scan-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1e293b;
+  color: #fbbf24;
+  border: 1px solid #334155;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.scan-btn:hover {
+  background: #334155;
+  border-color: #fbbf24;
+}
+
+.pay-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.pay-modal {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.pay-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.pay-close:hover { background: #334155; color: #e2e8f0; }
+
+.pay-modal h2 {
+  font-size: 1.3rem;
+  color: #e2e8f0;
+  margin: 0 0 12px;
+}
+
+.pay-hint {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.pay-hint strong {
+  color: #fbbf24;
+  font-size: 1.2em;
+}
+
+.qr-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.qr-image {
+  width: 200px;
+  height: 200px;
+  display: block;
+  margin: 0 auto;
+}
+
+.pay-paid-btn,
+.pay-start-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  margin-top: 8px;
+}
+.pay-paid-btn {
+  background: #059669;
+  color: #fff;
+}
+.pay-paid-btn:hover { background: #047857; }
+.pay-paid-btn:disabled { background: #374151; cursor: not-allowed; }
+.pay-start-btn {
+  background: var(--accent);
+  color: #fff;
+}
+.pay-start-btn:hover { background: var(--accent-hover); }
+
+.waiting-icon {
+  margin: 20px 0;
+}
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #334155;
+  border-top-color: #fbbf24;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.success-icon,
+.error-icon {
+  font-size: 3rem;
+  margin: 16px 0 8px;
+}
+
+.code-display {
+  background: #0f172a;
+  border: 2px dashed #fbbf24;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 1.8rem;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 6px;
+  color: #fbbf24;
+  margin: 16px 0;
+  user-select: all;
 }
 </style>

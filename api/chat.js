@@ -5,6 +5,7 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { kv } from '@vercel/kv'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PROJECT_ROOT = path.resolve(__dirname, '..')
@@ -205,10 +206,26 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  // 密码验证
+  // 密码或激活码验证
   const password = req.body?.password || ''
-  if (password !== process.env.ACCESS_PASSWORD) {
-    return res.status(401).json({ error: '访问密码错误' })
+  const code = req.body?.code || ''
+  let authMode = null // 'password' | 'code'
+
+  if (password === process.env.ACCESS_PASSWORD) {
+    authMode = 'password'
+  } else if (code) {
+    try {
+      const codeData = await kv.get(`code:${code}`)
+      if (!codeData || codeData.remaining <= 0) {
+        return res.status(402).json({ error: '激活码无效或已用完，请重新扫码' })
+      }
+      authMode = 'code'
+    } catch (kvErr) {
+      console.error('KV auth error:', kvErr)
+      return res.status(500).json({ error: '服务异常，请稍后重试' })
+    }
+  } else {
+    return res.status(401).json({ error: '请提供密码或激活码' })
   }
 
   const question = (req.body?.question || req.body?.message || '').trim()
@@ -256,10 +273,28 @@ ${context}
       res.write(chunk)
     }
     res.write(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
+    // 扣减激活码次数
+    if (authMode === 'code') {
+      try {
+        const codeData = await kv.get(`code:${code}`)
+        if (codeData && codeData.remaining > 0) {
+          await kv.set(`code:${code}`, { ...codeData, remaining: codeData.remaining - 1 })
+        }
+      } catch (e) { console.error('KV decrement error:', e) }
+    }
     res.end()
   } catch (err) {
     res.write(`data: ${JSON.stringify({ error: `AI服务异常: ${err.message}` })}\n\n`)
     res.write(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
+    // 即使出错也扣减次数（用户已经尝试提问）
+    if (authMode === 'code') {
+      try {
+        const codeData = await kv.get(`code:${code}`)
+        if (codeData && codeData.remaining > 0) {
+          await kv.set(`code:${code}`, { ...codeData, remaining: codeData.remaining - 1 })
+        }
+      } catch (e) { /* ignore */ }
+    }
     res.end()
   }
 }
