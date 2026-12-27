@@ -21,24 +21,24 @@ export default async function handler(req, res) {
     created_at: Date.now(),
   })
 
-  // 发送 ntfy 通知到你手机
+  // 发送 ntfy 通知
   const ntfyTopic = process.env.NTFY_TOPIC
   const confirmToken = process.env.CONFIRM_SECRET
   const confirmUrl = `https://qinsbazi.work/api/confirm-pay?id=${rid}&token=${confirmToken}`
 
   if (ntfyTopic) {
     try {
+      const body = `Bazi KB - New Payment\n\nClick to confirm:\n${confirmUrl}\n\nRequest: ${rid}`
       await fetch(`https://ntfy.sh/${ntfyTopic}`, {
         method: 'POST',
         headers: {
-          'Title': '💰 命理知识库 — 有人付款',
+          'Title': 'Bazi KB - New Payment',
           'Click': confirmUrl,
           'Priority': 'high',
         },
-        body: `有人扫码付款，点此立即确认 👇\n\n${confirmUrl}\n\n请求ID: ${rid}`,
+        body,
       })
     } catch (e) {
-      // ntfy 失败不影响主流程
       console.error('ntfy send error:', e)
     }
   }
