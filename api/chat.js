@@ -137,27 +137,35 @@ function buildContext(pages) {
     try {
       const filePath = path.join(pagesDir, `${page.slug}.md`)
       const content = fs.readFileSync(filePath, 'utf-8')
-      ctx += `## ${page.title}\n\n${content.slice(0, 3000)}\n\n---\n\n`
+      ctx += `## ${page.title}\n\n${content.slice(0, 1000)}\n\n---\n\n`
     } catch (e) { /* skip */ }
   }
   return ctx
 }
 
 // ---- SSE 流式输出 ----
-async function* streamAI(systemPrompt, userMessage, apiKey, baseUrl, model) {
+async function* streamAI(systemPrompt, userMessage, history, apiKey, baseUrl, model) {
   const url = `${baseUrl}/v1/chat/completions`
+  // 构建消息列表：system + 历史对话 + 当前问题
+  const messages = [{ role: 'system', content: systemPrompt }]
+  if (history && Array.isArray(history)) {
+    for (const msg of history) {
+      if (msg.role === 'user' || msg.role === 'assistant') {
+        messages.push({ role: msg.role, content: msg.content })
+      }
+    }
+  }
+  messages.push({ role: 'user', content: userMessage })
+
   const resp = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
     body: JSON.stringify({
       model,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userMessage },
-      ],
+      messages,
       stream: true,
       temperature: 0.7,
-      max_tokens: 4096,
+      max_tokens: 1024,
     }),
   })
 
@@ -192,6 +200,33 @@ async function* streamAI(systemPrompt, userMessage, apiKey, baseUrl, model) {
 }
 
 // ---- Vercel Handler ----
+// 认证过期时间
+const AUTH_TTL = {
+  code: 7 * 24 * 60 * 60 * 1000,   // 激活码 7天
+  free: 2 * 60 * 60 * 1000,        // 免费试用状态 2小时过期
+}
+
+// 归一化 IP 状态（兼容旧格式）
+function normalizeIpState(raw) {
+  if (!raw || typeof raw !== 'object') return { locked: false, warned: false, auth: null, ts: 0 }
+  // 旧格式 { free_used, auth } → 新格式 { locked, warned, auth, ts }
+  if ('free_used' in raw && !('locked' in raw)) {
+    return {
+      locked: !!raw.free_used,
+      warned: !!raw.free_used,
+      auth: raw.auth || null,
+      ts: raw.ts || 0,
+    }
+  }
+  return {
+    locked: !!raw.locked,
+    warned: !!raw.warned,
+    auth: raw.auth || null,
+    ts: raw.ts || 0,
+    code: raw.code || null,
+  }
+}
+
 export default async function handler(req, res) {
   // CORS
   res.setHeader('Access-Control-Allow-Origin', '*')
@@ -206,26 +241,68 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  // 密码或激活码验证
-  const password = req.body?.password || ''
-  const code = req.body?.code || ''
-  let authMode = null // 'password' | 'code'
+  // 获取客户端 IP
+  const clientIp =
+    req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
+    req.headers['x-real-ip'] ||
+    req.socket?.remoteAddress ||
+    'unknown'
 
-  if (password === process.env.ACCESS_PASSWORD) {
-    authMode = 'password'
-  } else if (code) {
+  let code = req.body?.code || ''
+  let authMode = null // 'free' | 'code'
+  let authRequired = false
+
+  // 加载该 IP 的状态
+  let ipState = null
+  try { ipState = await kv.get(`ip:${clientIp}`) } catch (e) { /* kv 不可用则降级 */ }
+  ipState = normalizeIpState(ipState)
+
+  // 检查认证是否过期
+  const now = Date.now()
+  if (ipState.auth === 'code' && (now - ipState.ts) > AUTH_TTL.code) {
+    ipState = { locked: false, warned: false, auth: null, ts: 0 }
+  } else if (!ipState.auth && ipState.locked && (now - ipState.ts) > AUTH_TTL.free) {
+    // 未认证但已锁定 → 超过2小时重置，允许重新免费试用
+    ipState = { locked: false, warned: false, auth: null, ts: 0 }
+  }
+
+  // ---- 认证逻辑 ----
+  // 已警告过且未带认证 → 直接拦截
+  if (ipState.warned && !code && ipState.auth !== 'code') {
+    return res.status(403).json({ error: 'auth_required', message: '请扫码继续' })
+  }
+
+  if (code) {
+    // 激活码验证
     try {
       const codeData = await kv.get(`code:${code}`)
       if (!codeData || codeData.remaining <= 0) {
         return res.status(402).json({ error: '激活码无效或已用完，请重新扫码' })
       }
       authMode = 'code'
+      await kv.set(`ip:${clientIp}`, { locked: false, warned: false, auth: 'code', code, ts: Date.now() })
     } catch (kvErr) {
       console.error('KV auth error:', kvErr)
       return res.status(500).json({ error: '服务异常，请稍后重试' })
     }
+  } else if (ipState.auth === 'code') {
+    // IP 已通过激活码认证 → 检查剩余次数
+    try {
+      const codeData = await kv.get(`code:${ipState.code}`)
+      if (codeData && codeData.remaining > 0) {
+        authMode = 'code'
+        code = ipState.code
+      } else {
+        await kv.set(`ip:${clientIp}`, { locked: false, warned: false, auth: null, ts: 0 })
+        return res.status(402).json({ error: '激活码次数已用完，请重新扫码' })
+      }
+    } catch (e) {
+      return res.status(500).json({ error: '服务异常' })
+    }
   } else {
-    return res.status(401).json({ error: '请提供密码或激活码' })
+    // 未认证 → 免费放行，但标记需要认证
+    authMode = 'free'
+    if (ipState.locked) authRequired = true
   }
 
   const question = (req.body?.question || req.body?.message || '').trim()
@@ -233,18 +310,22 @@ export default async function handler(req, res) {
     return res.json({ ok: true })
   }
 
+  const history = req.body?.history || []
+
   // 加载数据
   try { loadData() } catch (e) {
     return res.status(500).json({ error: `知识库加载失败: ${e.message}` })
   }
 
   // 检索
-  const pages = retrieveContext(question)
+  const pages = retrieveContext(question, 3, 2, 4)
   const context = buildContext(pages)
   const systemPrompt = `你是精通八字命理的AI命理师，代号"qins命理师"。
 
 你的知识来源于渊海子平、三命通会、滴天髓、穷通宝鉴、子平真诠五大经典。
 回答风格：专业严谨、引经据典、深入浅出。
+
+【篇幅要求】务必简洁，每次回答控制在 300-500 字以内，点到为止，不要长篇大论。
 
 回答结构：
 1. 先解读用户问题涉及的核心概念
@@ -269,10 +350,10 @@ ${context}
   res.setHeader('X-Accel-Buffering', 'no')
 
   try {
-    for await (const chunk of streamAI(systemPrompt, question, apiKey, baseUrl, model)) {
+    for await (const chunk of streamAI(systemPrompt, question, history, apiKey, baseUrl, model)) {
       res.write(chunk)
     }
-    res.write(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
+    res.write(`data: ${JSON.stringify({ done: true, sources, auth_required: authRequired })}\n\n`)
     // 扣减激活码次数
     if (authMode === 'code') {
       try {
@@ -282,18 +363,26 @@ ${context}
         }
       } catch (e) { console.error('KV decrement error:', e) }
     }
+    // 首次免费请求 → 用完即锁；第二次 → 标记已警告
+    if (authMode === 'free') {
+      try {
+        await kv.set(`ip:${clientIp}`, {
+          locked: true,
+          warned: authRequired,
+          auth: null,
+          ts: Date.now()
+        })
+      } catch (e) { console.error('KV lock error:', e) }
+    }
     res.end()
   } catch (err) {
-    res.write(`data: ${JSON.stringify({ error: `AI服务异常: ${err.message}` })}\n\n`)
-    res.write(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
-    // 即使出错也扣减次数（用户已经尝试提问）
-    if (authMode === 'code') {
-      try {
-        const codeData = await kv.get(`code:${code}`)
-        if (codeData && codeData.remaining > 0) {
-          await kv.set(`code:${code}`, { ...codeData, remaining: codeData.remaining - 1 })
-        }
-      } catch (e) { /* ignore */ }
+    console.error('Chat stream error:', err)
+    // 流已经开始：已完成的内容已经写给客户端，这里不再追加 error/done，
+    // 上游中断时前端会根据「无 done 事件 + 已有内容」自行判断并展示提示。
+    if (!res.headersSent) {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.status(500).json({ error: 'AI服务异常，请稍后重试' })
+      return
     }
     res.end()
   }

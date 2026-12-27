@@ -228,8 +228,19 @@ ${context}
 // ============================================================
 // DeepSeek API 调用 (OpenAI 兼容格式，使用 fetch + SSE)
 // ============================================================
-async function* streamDeepSeek(systemPrompt, userMessage, apiKey, baseUrl, model) {
+async function* streamDeepSeek(systemPrompt, userMessage, history, apiKey, baseUrl, model) {
   const url = `${baseUrl}/v1/chat/completions`
+
+  // 构建消息列表
+  const messages = [{ role: 'system', content: systemPrompt }]
+  if (history && Array.isArray(history)) {
+    for (const msg of history) {
+      if (msg.role === 'user' || msg.role === 'assistant') {
+        messages.push({ role: msg.role, content: msg.content })
+      }
+    }
+  }
+  messages.push({ role: 'user', content: userMessage })
 
   const response = await fetch(url, {
     method: 'POST',
@@ -239,10 +250,7 @@ async function* streamDeepSeek(systemPrompt, userMessage, apiKey, baseUrl, model
     },
     body: JSON.stringify({
       model,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userMessage },
-      ],
+      messages,
       stream: true,
       temperature: 0.7,
       max_tokens: 4096,
@@ -305,15 +313,9 @@ app.get(/^(?!\/api).*/, (req, res) => {
 // POST /api/chat — AI命理师 SSE 流式对话
 // ============================================================
 app.post('/api/chat', async (req, res) => {
-  // --- 密码验证 ---
-  const password = req.body?.password || ''
-  if (password !== process.env.ACCESS_PASSWORD) {
-    return res.status(401).json({ error: '访问密码错误' })
-  }
-
   const question = (req.body?.question || req.body?.message || '').trim()
+  const history = req.body?.history || []
 
-  // 允许空消息用于密码验证（ChatView 先用空消息验证密码）
   if (!question) {
     return res.json({ ok: true })
   }
@@ -343,7 +345,7 @@ app.post('/api/chat', async (req, res) => {
     // 检测是否为 DeepSeek 兼容 API
     if (baseUrl.includes('deepseek')) {
       // DeepSeek 模式: OpenAI 兼容格式
-      for await (const chunk of streamDeepSeek(systemPrompt, question, apiKey, baseUrl, model)) {
+      for await (const chunk of streamDeepSeek(systemPrompt, question, history, apiKey, baseUrl, model)) {
         res.write(`data: ${JSON.stringify({ text: chunk })}\n\n`)
       }
     } else {
